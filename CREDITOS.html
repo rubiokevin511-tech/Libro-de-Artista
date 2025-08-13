@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Créditos – Cómic Digital</title>
+  <style>
+    :root{
+      --bg:#0a2c50;           /* color base (desaturado del cómic) */
+      --panel:#103a66;        /* paneles/contornos */
+      --accent:#1e74c6;       /* acentos e íconos */
+      --text:#eaf2ff;         /* texto principal */
+      --muted:#b8c8e6;        /* texto secundario */
+      --link:#9bd1ff;         /* links */
+      --shadow:rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;
+      color:var(--text); background:radial-gradient(1200px 800px at 70% -20%, #13508f33, transparent 60%), var(--bg);
+      display:grid; place-items:center; padding:24px;
+    }
+    .wrap{width:min(950px,100%);}
+    .card{
+      background:linear-gradient(180deg, #0d335b, #0b2f54 48%, #0a2b4d);
+      border:1px solid #0f3a68; border-radius:22px; box-shadow:0 18px 40px var(--shadow);
+      overflow:hidden; position:relative;
+    }
+    /* Marco con motivos (inspiración mesoamericana) */
+    .frame{position:absolute; inset:0; pointer-events:none;}
+    .frame:before, .frame:after{
+      content:""; position:absolute; inset:14px; border:2px solid #154979; border-radius:18px; filter:drop-shadow(0 0 0 rgba(0,0,0,0));
+    }
+    .frame:after{inset:32px; border-style:dashed; opacity:.45}
+
+    header{
+      padding:48px 28px 16px; text-align:center; letter-spacing:.04em;
+    }
+    h1{margin:0 0 4px; font-size:clamp(28px,4.6vw,40px); font-weight:800; text-transform:uppercase}
+    .subtitle{color:var(--muted); font-size:clamp(14px,2.4vw,16px)}
+
+    .grid{display:grid; gap:18px; padding:24px;}
+    @media (min-width:760px){ .grid{grid-template-columns:1fr 1fr; padding:28px 28px 10px;} }
+
+    .section{background:rgba(9,33,62,.55); border:1px solid #0f3a68; border-radius:16px; padding:18px 18px 14px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}
+    .section h2{margin:0 0 10px; font-size:18px; letter-spacing:.06em; text-transform:uppercase; color:#cfe4ff}
+
+    .role{display:grid; grid-template-columns:140px 1fr; gap:12px; align-items:start; padding:10px 0; border-top:1px solid #103d6a40}
+    .role:first-of-type{border-top:none}
+    .role .label{font-weight:700; color:#cfe4ff}
+    .person{display:flex; flex-wrap:wrap; gap:8px 12px}
+
+    .chip{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:#112e57; border:1px solid #1a4c83; box-shadow:0 2px 0 rgba(0,0,0,.25) inset; transition:transform .15s ease, background .2s ease}
+    .chip:hover{transform:translateY(-1px); background:#123564}
+    .chip a{color:var(--link); text-decoration:none}
+    .chip svg{width:16px; height:16px; flex:0 0 16px; fill:currentColor; opacity:.85}
+
+    .divider{height:1px; background:linear-gradient(90deg,transparent,#154979,transparent); margin:20px 0}
+
+    /* Bloque docente/aviso */
+    .docente{padding:10px 24px 26px}
+    .docente h3{margin:0 0 6px; font-size:16px; color:#cfe4ff}
+    .docente p{margin:4px 0; color:var(--muted)}
+
+    /* Secciones interactivas */
+    details{background:rgba(10,39,70,.5); border:1px solid #0f3a68; border-radius:14px; padding:14px;}
+    details+details{margin-top:14px}
+    summary{cursor:pointer; user-select:none; list-style:none; display:flex; align-items:center; gap:10px; font-weight:700}
+    summary::-webkit-details-marker{display:none}
+    summary .dot{width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 rgba(30,116,198,.5); transition:box-shadow .3s ease}
+    details[open] summary .dot{box-shadow:0 0 0 6px rgba(30,116,198,.18)}
+    .panel{padding:10px 2px 2px; color:var(--muted)}
+
+    footer{padding:18px 24px 28px; text-align:center; color:#a8c0e6}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; background:var(--accent); color:#04203d; font-weight:800; text-decoration:none; box-shadow:0 10px 24px rgba(30,116,198,.22);
+    }
+    .btn svg{width:18px; height:18px; fill:currentColor}
+
+    /* Accesibilidad y pequeños detalles */
+    a:focus, button:focus, summary:focus{outline:2px dashed #9bd1ff; outline-offset:2px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="region" aria-labelledby="titulo-creditos">
+      <div class="frame" aria-hidden="true"></div>
+      <header>
+        <h1 id="titulo-creditos">Equipo Creativo</h1>
+        <p class="subtitle">Créditos del proyecto académico – FADCOM · ESPOL</p>
+      </header>
+
+      <section class="grid" aria-label="Lista de créditos">
+        <!-- COLUMNA 1 -->
+        <div class="section" aria-label="Roles principales">
+          <h2>Roles</h2>
+
+          <!-- Guion -->
+          <div class="role">
+            <div class="label">Guion</div>
+            <div class="person">
+              <span class="chip" title="Portafolio">
+                <!-- Ícono link -->
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z"/></svg>
+                <a href="#" target="_blank" rel="noopener">Katrina Ashley Lino Marcillo</a>
+              </span>
+              <span class="chip"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z"/></svg><a href="#">Nombre Guionista 2</a></span>
+            </div>
+          </div>
+
+          <!-- Dibujo -->
+          <div class="role">
+            <div class="label">Dibujo</div>
+            <div class="person">
+              <span class="chip"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z"/></svg><a href="#">Reynaldo Gabriel Cedeño Clark</a></span>
+              <span class="chip"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z"/></svg><a href="#">Paula Emily Muñoz Moreira</a></span>
+            </div>
+          </div>
+
+          <!-- Color -->
+          <div class="role">
+            <div class="label">Color</div>
+            <div class="person">
+              <span class="chip"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z"/></svg><a href="#">Joselyn Noemí Chafla Tenenuela</a></span>
+            </div>
+          </div>
+
+          <!-- Lettering -->
+          <div class="role">
+            <div class="label">Lettering</div>
+            <div class="person">
+              <span class="chip"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z"/></svg><a href="#">Kevin Jeremías Rubio Franco</a></span>
+            </div>
+          </div>
+
+          <!-- Maquetación -->
+          <div class="role">
+            <div class="label">Maquetación</div>
+            <div class="person">
+              <span class="chip"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z"/></svg><a href="#">Kevin Jeremías Rubio Franco</a></span>
+              <span class="chip"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z"/></svg><a href="#">Paula Emily Muñoz Moreira</a></span>
+              <span class="chip"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z"/></svg><a href="#">Katrina Ashley Lino Marcillo</a></span>
+              <span class="chip"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z"/></svg><a href="#">Reynaldo Gabriel Cedeño Clark</a></span>
+              <span class="chip"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z"/></svg><a href="#">Joselyn Noemí Chafla Tenenuela</a></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMNA 2 -->
+        <div class="section" aria-label="Extras e interactividad">
+          <h2>Extras</h2>
+
+          <details>
+            <summary><span class="dot" aria-hidden="true"></span> Detrás de cámaras</summary>
+            <div class="panel">
+              <p>Puedes incluir aquí bocetos, pruebas de color, thumbnails o un breve texto sobre el proceso creativo. Sube imágenes comprimidas y ligeras para mejorar el rendimiento.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="dot" aria-hidden="true"></span> Agradecimientos especiales</summary>
+            <div class="panel">
+              <ul>
+                <li>Kevin Jeremías Rubio Franco
+Gracias por tu energía y entusiasmo que impulsaron este proyecto inspirado en la grandeza maya.</li>
+                <li>Paula Emily Muñoz Moreira
+Tu apoyo constante fue como una luz que iluminó el camino de esta obra.</li>
+                <li>Katrina Ashley Lino Marcillo
+Agradezco tu creatividad y mirada fresca que enriquecieron cada página.</li>
+                <li>Reynaldo Gabriel Cedeño Clark
+Tu compromiso y dedicación fueron pilares para dar forma a este libro.</li>
+                <li>Joselyn Noemí Chafla Tenenuela
+Gracias por tu inspiración y por aportar la esencia que conecta pasado y presente.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="dot" aria-hidden="true"></span> Enlaces de portafolios</summary>
+            <div class="panel">
+              <p>Síguenos
+El arte cobra vida más allá de estas páginas.
+Descubre más sobre nuestro trabajo, procesos y nuevas creaciones en nuestras redes sociales.</p>
+              <p><strong>Intagram</strong> <a href="https://www.instagram.com/jerez._rz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Perfil IG Jeremias Rubio</a></p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <section class="docente" aria-label="Docente y aviso legal">
+        <h3>Roberto José Zurita Del Pozo</h3>
+        <p>Profesor de Arte y Tecnología · Editor Principal y Asesor Artístico</p>
+        <p class="legal">Esta obra ha sido concebida y desarrollada como un proyecto académico de la materia <em>Arte y Tecnología</em> de FADCOM – ESPOL y representa el esfuerzo creativo e investigativo de los estudiantes participantes bajo la dirección, edición y asesoría artística del docente. Queda prohibida la reproducción o distribución sin autorización.</p>
+      </section>
+
+      <footer>
+        <a class="btn" href="LIBRO ARTISTA.html" aria-label="Volver al cómic">
+          <!-- ícono flecha -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          Volver al Libro
+        </a>
+      </footer>
+    </article>
+  </div>
+
+  <!-- Sugerencias: Reemplaza los textos entre comillas con los nombres reales y enlaces del equipo.
+       Si no deseas chips/íconos, deja solo el texto del nombre.  -->
+</body>
+</html>
